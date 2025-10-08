@@ -26,14 +26,27 @@ def write_polys(filename: str, polys) -> None:
         )
         for poly in polys:
             size = struct.calcsize("<dd")
-            f.write(struct.pack("<i", size + 4))
+            f.write(struct.pack("<i", size + struct.calcsize("<i")))
             for pt in poly:
                 f.write(struct.pack("<dd", *pt))
 
 
 def read_polys(filename: str):
     with open(filename, "rb") as f:
-        pass
+        header = f.read(40)
+        file_code, min_x, max_x, min_y, max_y, len_polys = struct.until(
+            "<iddddi", header
+        )
+        polys = []
+        for n in range(len_polys):
+            poly = []
+            size = struct.until("<i", f.read(struct.calcsize("<i")))
+            for m in range(size):
+                pt = struct.unpack("<dd", size)
+                poly.append(pt)
+            polys.append(poly)
+
+        return polys
 
 
 if __name__ == "__main__":
