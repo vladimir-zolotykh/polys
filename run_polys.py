@@ -13,7 +13,7 @@ polys = [
 
 
 def write_polys(filename: str, polys) -> None:
-    flattened = itertools.chain(*polys)
+    flattened = list(itertools.chain(*polys))
     min_x = min(x for x, _ in flattened)
     max_x = max(x for x, _ in flattened)
     min_y = min(y for _, y in flattened)
