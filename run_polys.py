@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # PYTHON_ARGCOMPLETE_OK
+import os
 import struct
 import itertools
 import unittest
@@ -35,13 +36,13 @@ def write_polys(filename: str, polys) -> None:
 def read_polys(filename: str):
     with open(filename, "rb") as f:
         header = f.read(40)
-        file_code, min_x, max_x, min_y, max_y, len_polys = struct.until(
+        file_code, min_x, max_x, min_y, max_y, len_polys = struct.unpack(
             "<iddddi", header
         )
         polys = []
         for n in range(len_polys):
             poly = []
-            size = struct.until("<i", f.read(struct.calcsize("<i")))
+            size = struct.unpack("<i", f.read(struct.calcsize("<i")))
             for m in range(size):
                 pt = struct.unpack("<dd", size)
                 poly.append(pt)
@@ -51,11 +52,16 @@ def read_polys(filename: str):
 
 
 class TestPolys(unittest.TestCase):
-    def setUp(self):
-        pass
+    # def setUp(self):
+    #     super().setUp()
 
     def test_write(self):
-        write_polys("polys.bin", polys)
+        if not os.path.exists("polys.bin"):
+            write_polys("polys.bin", polys)
+
+    def test_read(self):
+        polys2 = read_polys("polys.bin")
+        self.assertEqual(polys, polys2)
 
 
 if __name__ == "__main__":
