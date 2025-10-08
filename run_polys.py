@@ -3,6 +3,7 @@
 # PYTHON_ARGCOMPLETE_OK
 import struct
 import itertools
+import unittest
 
 
 polys = [
@@ -49,5 +50,13 @@ def read_polys(filename: str):
         return polys
 
 
+class TestPolys(unittest.TestCase):
+    def setUp(self):
+        pass
+
+    def test_write(self):
+        write_polys("polys.bin", polys)
+
+
 if __name__ == "__main__":
-    write_polys("polys.bin", polys)
+    unittest.main()
