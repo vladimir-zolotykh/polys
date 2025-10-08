@@ -50,4 +50,4 @@ def read_polys(filename: str):
 
 
 if __name__ == "__main__":
-    pass
+    write_polys("polys.bin", polys)
