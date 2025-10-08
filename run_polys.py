@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+# PYTHON_ARGCOMPLETE_OK
+import struct
+import itertools
+
+
+polys = [
+    [(1.0, 2.5), (3.5, 4.0), (2.5, 1.5)],
+    [(7.0, 1.2), (5.1, 3.0), (0.5, 7.5), (0.8, 9.0)],
+    [(3.4, 6.3), (1.2, 0.5), (4.6, 9.2)],
+]
+
+
+def write_polys(filename: str, polys) -> None:
+    flattened = itertools.chain(*polys)
+    min_x = min(x for x, _ in flattened)
+    max_x = max(x for x, _ in flattened)
+    min_y = min(y for _, y in flattened)
+    max_y = max(y for _, y in flattened)
+    file_code = 0x1234
+
+    with open(filename, "wb") as f:
+        f.write(
+            struct.pack("<iddddi", file_code, min_x, max_x, min_y, max_y, len(polys))
+        )
+        for poly in polys:
+            size = struct.calcsize("<dd")
+            f.write(struct.pack("<i", size + 4))
+            for pt in poly:
+                f.write(struct.pack("<dd", *pt))
+
+
+def read_polys(filename: str):
+    with open(filename, "rb") as f:
+        pass
+
+
+if __name__ == "__main__":
+    pass
