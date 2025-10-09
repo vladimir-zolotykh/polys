@@ -37,10 +37,10 @@ def write_polys(filename: str, polys) -> None:
         f.write(
             struct.pack("<iddddi", file_code, min_x, max_x, min_y, max_y, len(polys))
         )
-        # for poly in polys:
-        #     f.write(struct.pack("<i", len(poly)))
-        #     for pt in poly:
-        #         f.write(struct.pack("<dd", *pt))
+        for poly in polys:
+            f.write(struct.pack("<i", len(poly)))
+            # for pt in poly:
+            #     f.write(struct.pack("<dd", *pt))
 
 
 def read_polys(filename: str):
@@ -49,17 +49,16 @@ def read_polys(filename: str):
         file_code, min_x, max_x, min_y, max_y, len_polys = struct.unpack(
             "<iddddi", header
         )
-        return file_code, min_x, max_x, min_y, max_y, len_polys
-        # polys = []
-        # for n in range(len_polys):
-        #     poly = []
-        #     size = struct.unpack("<i", f.read(struct.calcsize("<i")))
+        polys = []
+        for n in range(len_polys):
+            # poly = []
+            size = struct.unpack("<i", f.read(4))[0]
+            polys.append(size)
         #     for m in range(size):
         #         pt = struct.unpack("<dd", size)
         #         poly.append(pt)
         #     polys.append(poly)
-
-        # return polys
+        return polys
 
 
 class TestPolys(unittest.TestCase):
@@ -70,11 +69,11 @@ class TestPolys(unittest.TestCase):
         os.remove("polys.bin")
 
     def test_read(self):
-        header = read_polys("polys.bin")
+        res = read_polys("polys.bin")
         # print(read_polys("polys.bin"))
         # polys2 = read_polys("polys.bin")
         # self.assertEqual(polys, polys2)
-        self.assertEqual(make_header(polys), header)
+        self.assertEqual([3, 4, 3], res)
 
 
 if __name__ == "__main__":
