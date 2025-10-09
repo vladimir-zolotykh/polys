@@ -14,24 +14,13 @@ polys = [
 ]
 
 
-def make_header(polys):
+def write_polys(filename: str, polys) -> None:
     flattened = list(itertools.chain(*polys))
     min_x = min(x for x, _ in flattened)
     max_x = max(x for x, _ in flattened)
     min_y = min(y for _, y in flattened)
     max_y = max(y for _, y in flattened)
     file_code = 0x1234
-    return file_code, min_x, max_x, min_y, max_y, len(polys)
-
-
-def write_polys(filename: str, polys) -> None:
-    # flattened = list(itertools.chain(*polys))
-    # min_x = min(x for x, _ in flattened)
-    # max_x = max(x for x, _ in flattened)
-    # min_y = min(y for _, y in flattened)
-    # max_y = max(y for _, y in flattened)
-    # file_code = 0x1234
-    file_code, min_x, max_x, min_y, max_y, len_polys = make_header(polys)
 
     with open(filename, "wb") as f:
         f.write(
@@ -39,8 +28,8 @@ def write_polys(filename: str, polys) -> None:
         )
         for poly in polys:
             f.write(struct.pack("<i", len(poly)))
-            # for pt in poly:
-            #     f.write(struct.pack("<dd", *pt))
+            for pt in poly:
+                f.write(struct.pack("<dd", *pt))
 
 
 def read_polys(filename: str):
@@ -51,13 +40,12 @@ def read_polys(filename: str):
         )
         polys = []
         for n in range(len_polys):
-            # poly = []
+            poly = []
             size = struct.unpack("<i", f.read(4))[0]
-            polys.append(size)
-        #     for m in range(size):
-        #         pt = struct.unpack("<dd", size)
-        #         poly.append(pt)
-        #     polys.append(poly)
+            for m in range(size):
+                pt = struct.unpack("<dd", f.read(16))
+                poly.append(pt)
+            polys.append(poly)
         return polys
 
 
@@ -70,10 +58,7 @@ class TestPolys(unittest.TestCase):
 
     def test_read(self):
         res = read_polys("polys.bin")
-        # print(read_polys("polys.bin"))
-        # polys2 = read_polys("polys.bin")
-        # self.assertEqual(polys, polys2)
-        self.assertEqual([3, 4, 3], res)
+        self.assertEqual(polys, res)
 
 
 if __name__ == "__main__":
