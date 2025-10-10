@@ -62,6 +62,7 @@ def read_polys(filename: str):
         fh = FileHeader(
             ph.file_code, ph.min_x, ph.max_x, ph.min_y, ph.max_y, ph.num_polys
         )
+        print(f"{fh = }")
 
         polys = []
         for n in range(fh.num_polys):
@@ -80,6 +81,7 @@ class TestPolys(unittest.TestCase):
 
     def tearUp(self):
         os.remove("polys.bin")
+        # os.remove("header.bin")
 
     def test_write_header(self):
         with open("header.bin", "wb") as f:
@@ -103,17 +105,9 @@ class TestPolys(unittest.TestCase):
 
     def test_read(self):
         fh, res = read_polys("polys.bin")
-        # fh = FileHeader(
-        #     ph.file_code, ph.min_x, ph.max_x, ph.min_y, ph.max_y, ph.num_polys
-        # )
-        # self.assertEqual(make_header(), fh)
         self.assertEqual(make_header(), fh)
         self.assertEqual(polys, res)
 
 
 if __name__ == "__main__":
-    # unittest.main()
-    suite = unittest.TestSuite()
-    suite.addTest(TestPolys("test_write_header"))
-    suite.addTest(TestPolys("test_read_header"))
-    unittest.TextTestRunner().run(suite)
+    unittest.main()
