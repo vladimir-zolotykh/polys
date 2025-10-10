@@ -62,7 +62,6 @@ def read_polys(filename: str):
         fh = FileHeader(
             ph.file_code, ph.min_x, ph.max_x, ph.min_y, ph.max_y, ph.num_polys
         )
-        print(f"{fh = }")
 
         polys = []
         for n in range(fh.num_polys):
