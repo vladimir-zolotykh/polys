@@ -13,7 +13,9 @@ class StructField:
         if instance is None:
             return self
         else:
-            r = struct.unpack(self.format, instance._buffer + self.offset)
+            # fmt: off
+            r = struct.unpack(self.format, instance._buffer[self.offset:])
+            # fmt: on
             return r[0] if len(r) == 1 else r
 
 
@@ -23,9 +25,9 @@ class Structure:
 
 
 class PolyHeader(Structure):
-    file_code = StructField("<i", 4)
+    file_code = StructField("<i", 0)
     min_x = StructField("<d", 4)
     max_x = StructField("<d", 12)
     min_y = StructField("<d", 20)
     mix_y = StructField("<d", 28)
-    num_poly = StructField("<i", 36)
+    num_polys = StructField("<i", 36)
