@@ -1,5 +1,7 @@
 .emacs.desktop*
 nested_points.py
+__pycache__/
+header.bin
 polys.bin
 example4.py
 writepolys.py
