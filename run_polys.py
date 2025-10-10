@@ -102,6 +102,18 @@ class TestPolys(unittest.TestCase):
             fh = FileHeader(*struct.unpack("<iddddi", f.read(40)))
             self.assertEqual(fh, make_header())
 
+    def test_read_polyheader(self):
+        with open("header.bin", "rb") as f:
+            ph = PolyHeader(f.read(40))
+            file_code = ph.file_code
+            min_x = ph.min_x
+            max_x = ph.max_x
+            min_y = ph.min_y
+            max_y = ph.max_y
+            num_polys = ph.num_polys
+            fh = FileHeader(file_code, min_x, max_x, min_y, max_y, num_polys)
+        self.assertEqual(fh, make_header())
+
     def test_read(self):
         fh, res = read_polys("polys.bin")
         self.assertEqual(make_header(), fh)
@@ -110,3 +122,7 @@ class TestPolys(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+    # suite = unittest.TestSuite()
+    # suite.addTest(TestPolys("test_write_header"))
+    # suite.addTest(TestPolys("test_read_polyheader"))
+    # unittest.TextTestRunner().run(suite)
