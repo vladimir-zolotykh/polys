@@ -6,8 +6,9 @@ from typing import NamedTuple
 import struct
 import itertools
 import unittest
-from poly_header import PolyHeader
 
+# from poly_header import PolyHeader
+import structure_meta
 
 polys = [
     [(1.0, 2.5), (3.5, 4.0), (2.5, 1.5)],
@@ -58,7 +59,8 @@ def write_polys(filename: str, polys) -> None:
 
 def read_polys(filename: str):
     with open(filename, "rb") as f:
-        ph = PolyHeader(f.read(40))
+        # ph = PolyHeader(f.read(40))
+        ph = structure_meta.PolyHeader.from_file(f)
         fh = FileHeader(
             ph.file_code, ph.min_x, ph.max_x, ph.min_y, ph.max_y, ph.num_polys
         )
@@ -104,7 +106,8 @@ class TestPolys(unittest.TestCase):
 
     def test_read_polyheader(self):
         with open("header.bin", "rb") as f:
-            ph = PolyHeader(f.read(40))
+            # ph = PolyHeader(f.read(40))
+            ph = structure_meta.PolyHeader.from_file(f)
             file_code = ph.file_code
             min_x = ph.min_x
             max_x = ph.max_x
@@ -122,7 +125,3 @@ class TestPolys(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-    # suite = unittest.TestSuite()
-    # suite.addTest(TestPolys("test_write_header"))
-    # suite.addTest(TestPolys("test_read_polyheader"))
-    # unittest.TextTestRunner().run(suite)
