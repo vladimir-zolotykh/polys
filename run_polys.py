@@ -59,10 +59,9 @@ def write_polys(filename: str, polys) -> None:
 
 def read_polys(filename: str):
     with open(filename, "rb") as f:
-        # ph = PolyHeader(f.read(40))
         ph = structure_meta.PolyHeader.from_file(f)
         fh = FileHeader(
-            ph.file_code, ph.min_x, ph.max_x, ph.min_y, ph.max_y, ph.num_polys
+            ph.file_code, ph.min_x, ph.min_y, ph.max_x, ph.max_y, ph.num_polys
         )
 
         polys = []
@@ -82,7 +81,6 @@ class TestPolys(unittest.TestCase):
 
     def tearUp(self):
         os.remove("polys.bin")
-        # os.remove("header.bin")
 
     def test_write_header(self):
         with open("header.bin", "wb") as f:
@@ -106,15 +104,14 @@ class TestPolys(unittest.TestCase):
 
     def test_read_polyheader(self):
         with open("header.bin", "rb") as f:
-            # ph = PolyHeader(f.read(40))
             ph = structure_meta.PolyHeader.from_file(f)
             file_code = ph.file_code
             min_x = ph.min_x
-            max_x = ph.max_x
             min_y = ph.min_y
+            max_x = ph.max_x
             max_y = ph.max_y
             num_polys = ph.num_polys
-            fh = FileHeader(file_code, min_x, max_x, min_y, max_y, num_polys)
+            fh = FileHeader(file_code, min_x, min_y, max_x, max_y, num_polys)
         self.assertEqual(fh, make_header())
 
     def test_read(self):
