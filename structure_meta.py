@@ -15,14 +15,14 @@ class StructureMeta(type):
                 byte_order = format[0]
                 format = format[1:]
             format = byte_order + format
-            setattr(cls, "", poly_header.StructField(format, offset))
+            setattr(cls, field_name, poly_header.StructField(format, offset))
             offset += struct.calcsize(format)
         setattr(cls, "struct_size", offset)
 
 
 class Structure(metaclass=StructureMeta):
     def __init__(self, byte_data):
-        self._bufer = memoryview(byte_data)
+        self._buffer = memoryview(byte_data)
 
     @classmethod
     def from_file(cls, fd):
